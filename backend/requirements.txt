@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+python-multipart
+fastapi-mail
+requests
+
+# Database
+SQLAlchemy
+pymysql      # (If you're using MySQL)
+
+# Machine Learning & AI
+ultralytics      # For YOLOv8
+transformers     # For text classification if used
+
+# Environment Variables (optional but recommended)
+python-dotenv

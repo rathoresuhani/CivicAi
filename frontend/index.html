@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CivicAI – Smart City Issue Reporter</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>CivicAI – Report Civic Issues</h1>
+        <p>Smart & Faster Citizen Reporting System</p>
+      </header>
+
+      <div class="card">
+        <form id="reportForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input
+              type="text"
+              id="name"
+              class="name-contact"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="contact">Email</label>
+            <input
+              type="text"
+              id="email"
+              class="name-contact"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <input
+              type="text"
+              id="mobile"
+              class="name-contact"
+              placeholder="Enter your mobile number"
+              required
+            />
+          </div>
+
+          <!-- Image Upload -->
+          <div class="form-group">
+            <label for="imageUpload">Upload Issue Image (JPEG/PNG)</label>
+            <input
+              type="file"
+              id="imageUpload"
+              accept="image/jpeg,image/png"
+              required
+            />
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label for="description">Issue Description (Optional)</label>
+            <textarea
+              id="description"
+              placeholder="Provide additional details about the issue..."
+            ></textarea>
+          </div>
+
+          <!-- Hidden Location Fields -->
+          <input type="hidden" id="latitude" />
+          <input type="hidden" id="longitude" />
+
+          <!-- Buttons -->
+          <div class="button-group">
+            <button type="button" class="btn-secondary" id="detectLocationBtn">
+              Detect Location
+            </button>
+            <button type="submit" class="btn-primary" id="submitBtn" disabled>
+              Submit Report
+            </button>
+          </div>
+        </form>
+
+        <div id="alertContainer"></div>
+
+        <div id="loadingSection" class="hidden">
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Processing your report...</p>
+          </div>
+        </div>
+
+        <div id="resultSection" class="result-section hidden">
+          <div class="image-preview" id="imagePreview"></div>
+
+          <div class="info-box">
+            <h3>Detected Location</h3>
+            <p id="addressText"></p>
+          </div>
+
+          <div class="info-box">
+            <h3>Issue Type</h3>
+            <p id="issueText"></p>
+          </div>
+
+          <div class="complaint-box">
+            <h3>Generated Formal Complaint</h3>
+            <p id="complaintText"></p>
+          </div>
+          <div class="info-box">
+            <h3>Submitted By</h3>
+            <p id="submittedByText"></p>
+          </div>
+
+          <button type="button" class="btn-success" id="sendAuthorityBtn">
+            Send to Authority
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
